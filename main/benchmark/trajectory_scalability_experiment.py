@@ -1,11 +1,4 @@
 """Reproducible PostGIS + pgvector scalability benchmark.
-
-Run from project root:
-  python run_scalability.py --ground-truth scalability_ground_truth_top10.csv --output scalability_results
-
-Requires: psycopg2-binary, numpy, shapely, pandas, your main.ground_truth.topk.
-Uses existing tables trajectories, trajectory_embeddings, scalability_corpus.
-WARNING: builds/drops benchmark tables; allow ample disk space for 1.37M rows.
 """
 import argparse
 import csv
@@ -56,7 +49,7 @@ def prepare_tables(conn, n, output):
     gist = f'scale_gist_{n}'
     hnsw = f'scale_hnsw_{n}'
     with conn.cursor() as cur:
-        # Remove only benchmark-owned tables.
+
         for name in (spatial, vector):
             cur.execute(sql.SQL('DROP TABLE IF EXISTS {}').format(sql.Identifier(name)))
         conn.commit()

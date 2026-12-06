@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """Bulk-load TrajCL NPZ chunks into local PostgreSQL/pgvector.
 
-Example:
- python load_trajcl_pgvector.py --input-dir 'G:/My Drive/SHiFT/embeddings' --dsn 'host=localhost port=5432 dbname=shift user=postgres'
-Password: set PGPASSWORD in environment or use PostgreSQL's .pgpass file.
 """
 import argparse
 import io

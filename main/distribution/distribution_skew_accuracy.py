@@ -1,10 +1,5 @@
 """Exact Top-k and reranked Recall@k for the five distribution-skew samples.
 
-Dependencies: pip install numpy numba shapely psycopg2-binary
-Use the same --output directory as distribution_skew_benchmark.py.
-
-Ground truth exhaustively evaluates all 100K members per query/distribution; it
-is deliberately NOT spatially filtered. This can take hours for all metrics.
 """
 import argparse
 import csv
@@ -80,8 +75,6 @@ def lcss(a,b,eps):
 def lsed(a,b):
     """Lockstep Euclidean distance after linear interpolation to max length.
 
-    This is an explicit operational definition: replace if your existing LSED
-    implementation uses a different alignment or normalization.
     """
     n,m=len(a),len(b); length=max(n,m); total=0.
     for i in range(length):

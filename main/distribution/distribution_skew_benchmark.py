@@ -1,16 +1,4 @@
-"""Build skew benchmark tables and select a shared, stratified query workload.
-
-Source tables are read-only. Requires psycopg2-binary. Uses PGHOST, PGPORT,
-PGDATABASE, PGUSER, PGPASSWORD (defaults match the prior setup script).
-
-Examples:
-  python main/distribution/distribution_skew_benchmark.py --prepare --queries 12
-  python main/distribution/distribution_skew_benchmark.py --benchmark --repeats 3 --budgets 100 500 1000 5000
-
---prepare creates one pair of indexed tables per distribution and a common
-query list; --benchmark measures SQL candidate retrieval, not exact reranking
-or trajectory Recall@10. It exports timings and candidate IDs for downstream
-exact similarity evaluation. No ground-truth accuracy is claimed.
+"""Build skew benchmark tables
 """
 import argparse
 import csv

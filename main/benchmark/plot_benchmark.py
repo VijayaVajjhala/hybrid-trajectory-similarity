@@ -1,19 +1,5 @@
-"""Evaluate and plot trajectory retrieval directly from the five benchmark CSVs.
+"""Evaluate and plot trajectory retrieval directly from the five benchmark CSVs."""
 
-Usage:
-    python plot_benchmark_from_raw.py --input-dir . --output plots --budget 1000
-
-Dependencies: pandas, numpy, matplotlib. No precomputed comparison CSV required.
-
-Recall@10 = |retrieved IDs intersect exact top-10 IDs| / |ground-truth IDs|.
-Quality = mean rank-aligned score ratio (ground-truth / retrieved for distances;
-retrieved / ground-truth for similarities), with zero-safe handling.
-Quality is descriptive and can exceed 1 for rank-aligned scores; do not interpret
-it as a bounded recall measure. LCSS is treated as similarity (higher is better).
-
-Timing fields are repeated on each returned neighbor row; one timing observation
-per (query, budget, metric, method) is used, never the sum of neighbor rows.
-"""
 from __future__ import annotations
 import argparse
 from pathlib import Path
