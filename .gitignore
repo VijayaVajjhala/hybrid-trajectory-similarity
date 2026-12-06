@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.env
+.vscode/
+data/
+embeddings/
+checkpoints/
+*.csv
+*.parquet
+*.npz
+*.pt
+*.pkl
+*.log
+*.dump
