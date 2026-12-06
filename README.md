@@ -1,5 +1,6 @@
 Hybrid Spatial–Vector Indexing for Trajectory Similarity Search
 A research project investigating efficient trajectory similarity search in large-scale, dynamic spatial databases
+
 Overview
 Exact trajectory similarity computation is expensive for large datasets. Spatial indexes can reduce the search space, but geographic proximity alone does not necessarily imply trajectory similarity. Learned vector representations provide an alternative candidate retrieval mechanism.
 
